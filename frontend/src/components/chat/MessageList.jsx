@@ -1,8 +1,8 @@
-import React, { useState, useRef, useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Sparkles, User, ChevronDown, ChevronUp, Star, Zap } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Sparkles, User } from 'lucide-react'
 import { RankingCard } from './RankingCard'
 import { AnalysisCard } from './AnalysisCard'
 

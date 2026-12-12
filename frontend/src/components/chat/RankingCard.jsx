@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { motion } from 'framer-motion'
@@ -41,11 +41,9 @@ function extractListAndPrompt(text) {
     const end = (i + 1 < matches.length) ? matches[i + 1].index : cleanText.length;
     let rawContent = cleanText.substring(start, end).trim();
     
-    let prompt = '';
     if (i === matches.length - 1) {
       const promptMatch = rawContent.match(/(Would you like a\s+\*\*deep dive\*\*|Would you like a\s+deep dive|Would you like to\s+deep dive|Just say\s+['"]?deep dive['"]?).*/i);
       if (promptMatch) {
-        prompt = promptMatch[0];
         rawContent = rawContent.substring(0, promptMatch.index).trim();
       }
     }

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase, API_BASE } from '../lib/supabase'
 
 const AuthContext = createContext(null)
@@ -20,7 +20,7 @@ export function AuthProvider({ children }) {
         fetchProfile(session.access_token)
         setLoading(false)
         return
-      } catch (e) {
+      } catch {
         localStorage.removeItem('psadvisor_dev_session')
       }
     }

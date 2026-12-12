@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   display_name    TEXT,
   avatar_url      TEXT,
   theme           TEXT DEFAULT 'dark' CHECK (theme IN ('dark', 'light', 'system')),
-  default_model   TEXT DEFAULT 'gemini-2.5-flash',
+  default_model   TEXT DEFAULT 'gemini-3.5-flash-lite',
   default_filters JSONB DEFAULT '{}'::jsonb,
   created_at      TIMESTAMPTZ DEFAULT NOW(),
   updated_at      TIMESTAMPTZ DEFAULT NOW()
@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS public.conversations (
   id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id         UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   title           TEXT DEFAULT 'New PS Session',
-  model           TEXT DEFAULT 'gemini-2.5-flash',
+  model           TEXT DEFAULT 'gemini-3.5-flash-lite',
   system_prompt   TEXT,
   session_type    TEXT DEFAULT 'ps_advisor' CHECK (session_type IN ('ps_advisor', 'general')),
   ps_raw_input    TEXT,
@@ -52,6 +52,19 @@ CREATE TABLE IF NOT EXISTS public.conversations (
   created_at      TIMESTAMPTZ DEFAULT NOW(),
   updated_at      TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Normalize existing projects as well as fresh installs to the supported model.
+ALTER TABLE public.profiles
+  ALTER COLUMN default_model SET DEFAULT 'gemini-3.5-flash-lite';
+UPDATE public.profiles
+SET default_model = 'gemini-3.5-flash-lite'
+WHERE default_model IS DISTINCT FROM 'gemini-3.5-flash-lite';
+
+ALTER TABLE public.conversations
+  ALTER COLUMN model SET DEFAULT 'gemini-3.5-flash-lite';
+UPDATE public.conversations
+SET model = 'gemini-3.5-flash-lite'
+WHERE model IS DISTINCT FROM 'gemini-3.5-flash-lite';
 
 -- ── 3. messages table ──────────────────────────────────
 CREATE TABLE IF NOT EXISTS public.messages (
@@ -118,6 +131,12 @@ ALTER TABLE uploaded_files ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Users can manage own files" ON uploaded_files;
 CREATE POLICY "Users can manage own files"
   ON uploaded_files FOR ALL USING (auth.uid() = user_id);
+
+-- The backend uses the service_role key and still needs SQL table privileges.
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE
+  ON TABLE public.profiles, public.conversations, public.messages, public.uploaded_files
+  TO service_role;
 
 -- ── 7. Done! ──────────────────────────────────────────
 -- Next: Create the 'ps-uploads' storage bucket in Supabase Dashboard

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { Spinner } from '../components/ui/Spinner'
@@ -6,14 +6,17 @@ import { Sparkles } from 'lucide-react'
 
 export default function AuthCallback() {
   const navigate = useNavigate()
+  const callbackStarted = useRef(false)
 
   useEffect(() => {
+    if (callbackStarted.current) return
+    callbackStarted.current = true
+
     const handleCallback = async () => {
       try {
-        const { error } = await supabase.auth.exchangeCodeForSession(
-          window.location.search
-        )
+        const { data: { session }, error } = await supabase.auth.getSession()
         if (error) throw error
+        if (!session) throw new Error('Supabase did not return a session.')
         navigate('/app', { replace: true })
       } catch (err) {
         console.error('Auth callback error:', err)

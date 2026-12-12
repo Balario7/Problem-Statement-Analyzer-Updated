@@ -100,7 +100,7 @@ PSAdvisor/
 |-------|-----------|
 | Frontend | React 18 + Vite + TailwindCSS + Framer Motion |
 | Backend | FastAPI (Python 3.11+) + Uvicorn |
-| AI SDK | `google-genai` (current SDK, not deprecated `google-generativeai`) |
+| AI SDK | `google-genai` with Gemini 3.5 Flash Lite |
 | Auth | Supabase Auth (Google OAuth) |
 | Database | Supabase (PostgreSQL) |
 | File Parsing | PyMuPDF + python-docx + Gemini Vision |
@@ -116,7 +116,7 @@ PSAdvisor/
 - **Streaming responses**: token-by-token via SSE
 - **Filter panel**: personalize rankings by team size, skills, domain, timeline
 - **Session persistence**: all conversations saved and resumable
-- **Model selector**: Gemini 1.5/2.0/2.5 Flash
+- **Model selector**: Gemini 3.5 Flash Lite (currently supported model)
 
 ---
 

@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useDropzone } from 'react-dropzone'
@@ -10,7 +10,6 @@ import { Spinner } from '../components/ui/Spinner'
 
 const SKILLS = ['Frontend', 'Backend', 'AI/ML', 'Hardware', 'Design', 'Blockchain', 'Mobile', 'DevOps']
 const DOMAINS = ['Web', 'Mobile', 'AI/ML', 'IoT', 'Blockchain', 'Social Impact', 'Healthcare', 'EdTech', 'Any']
-const TIMELINES = ['24h', '36h', '48h', '72h', '1 week']
 
 const TABS = [
   { id: 'text', label: 'Paste Text', icon: FileText },
@@ -89,7 +88,7 @@ export default function NewSession() {
     novelty: 'balanced',
   })
 
-  const [selectedModel, setSelectedModel] = useState('gemini-2.5-flash-lite')
+  const [selectedModel, setSelectedModel] = useState('gemini-3.5-flash-lite')
   const [customSkill, setCustomSkill] = useState('')
 
   const handleAddCustomSkill = (e) => {
@@ -145,7 +144,7 @@ export default function NewSession() {
     setSubmitting(true)
     try {
       // Count approximate PS (lines starting with number or bullet)
-      const psCount = (psContext.match(/^\s*(\d+[\.\):]|[-•*])\s/gm) || []).length || 1
+      const psCount = (psContext.match(/^\s*(\d+[.):]|[-•*])\s/gm) || []).length || 1
 
       // Create conversation
       const res = await fetch(`${API_BASE}/api/conversations`, {
@@ -232,7 +231,7 @@ export default function NewSession() {
                 />
                 {psText.trim() && (
                   <p className="text-xs text-[var(--text-muted)] mt-1.5">
-                    ~{(psText.match(/^\s*(\d+[\.\):]|[-•*])\s/gm) || []).length || 1} problem statement(s) detected
+                    ~{(psText.match(/^\s*(\d+[.):]|[-•*])\s/gm) || []).length || 1} problem statement(s) detected
                   </p>
                 )}
               </motion.div>
@@ -403,7 +402,7 @@ export default function NewSession() {
                   <div>
                     <label className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider block mb-2">Gemini Model</label>
                     <div className="flex gap-2 flex-wrap">
-                      {['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'].map(m => (
+                      {['gemini-3.5-flash-lite'].map(m => (
                         <button key={m}
                           type="button"
                           onClick={() => setSelectedModel(m)}

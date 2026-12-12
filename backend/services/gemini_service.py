@@ -18,11 +18,7 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 
 
 def _get_model_name(model: str) -> str:
-    """Validate and return model name, mapping unsupported models and falling back to default."""
-    if model == "gemini-1.5-flash":
-        return "gemini-flash-lite-latest"
-    if model == "gemini-2.0-flash":
-        return "gemini-2.5-flash-lite"
+    """Validate model names and route retired saved selections to the default."""
     return model if model in AVAILABLE_MODELS else DEFAULT_MODEL
 
 
@@ -101,15 +97,15 @@ async def stream_chat_response(
             chunks = await loop.run_in_executor(None, _do_stream, model_name, True)
         except APIError as e:
             # Handle rate limits, service unavailability (503) or missing endpoints gracefully
-            if e.code in (503, 429, 404):
-                print(f"Model {model_name} failed with {e.code}. Falling back to gemini-2.5-flash-lite.")
+            if e.code in (503, 429, 404) and model_name != DEFAULT_MODEL:
+                print(f"Model {model_name} failed with {e.code}. Falling back to {DEFAULT_MODEL}.")
                 try:
-                    chunks = await loop.run_in_executor(None, _do_stream, "gemini-2.5-flash-lite", True)
+                    chunks = await loop.run_in_executor(None, _do_stream, DEFAULT_MODEL, True)
                 except APIError as e2:
                     if e2.code in (503, 429, 404) and use_grounding:
                         # If search grounding fails or causes a 503, try without tools to guarantee success
                         print(f"Fallback model failed with {e2.code}. Retrying without search grounding.")
-                        chunks = await loop.run_in_executor(None, _do_stream, "gemini-2.5-flash-lite", False)
+                        chunks = await loop.run_in_executor(None, _do_stream, DEFAULT_MODEL, False)
                     else:
                         raise e2
             else:
@@ -154,13 +150,6 @@ async def extract_text_from_image_with_gemini(image_bytes: bytes, mime_type: str
         return response.text or ""
 
     try:
-        return await loop.run_in_executor(None, _do_vision, "gemini-2.5-flash-lite")
+        return await loop.run_in_executor(None, _do_vision, DEFAULT_MODEL)
     except APIError as e:
-        if e.code in (503, 429, 404):
-            print(f"Vision model gemini-2.5-flash-lite failed with {e.code}. Falling back to gemini-flash-lite-latest.")
-            try:
-                return await loop.run_in_executor(None, _do_vision, "gemini-flash-lite-latest")
-            except APIError as e2:
-                # If vision fails completely, raise or try without vision fallback
-                raise e2
         raise e

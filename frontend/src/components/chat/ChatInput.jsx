@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react'
-import { Send, Paperclip, X } from 'lucide-react'
+import { useState, useRef, useEffect } from 'react'
+import { Send, Paperclip } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 export function ChatInput({ onSend, disabled, value, setValue, onAttach }) {

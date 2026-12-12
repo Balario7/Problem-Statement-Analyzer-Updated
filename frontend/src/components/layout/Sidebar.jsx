@@ -1,4 +1,3 @@
-import React from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, MessageSquare, Settings, LogOut, Sparkles, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react'

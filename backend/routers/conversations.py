@@ -5,6 +5,7 @@ from fastapi import APIRouter, Request, HTTPException
 from pydantic import BaseModel
 from typing import Optional
 
+from config import DEFAULT_MODEL
 from services.supabase_service import (
     get_user_from_token,
     create_conversation,
@@ -32,7 +33,7 @@ def _require_auth(request: Request):
 
 class CreateConversationRequest(BaseModel):
     title: Optional[str] = "New PS Session"
-    model: Optional[str] = "gemini-2.5-flash"
+    model: Optional[str] = DEFAULT_MODEL
     ps_raw_input: Optional[str] = None
     ps_input_type: Optional[str] = "text"
     filters: Optional[dict] = {}

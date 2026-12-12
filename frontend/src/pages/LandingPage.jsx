@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Sparkles, Upload, BarChart2, Search, ArrowRight, ExternalLink } from 'lucide-react'
@@ -169,7 +169,7 @@ export default function LandingPage() {
       toast.dismiss(loadingToast)
       toast.success('Signed in successfully!')
       navigate('/app')
-    } catch (err) {
+    } catch {
       toast.error('Developer sign-in failed. Check if Anonymous Auth is enabled in Supabase.')
     }
   }

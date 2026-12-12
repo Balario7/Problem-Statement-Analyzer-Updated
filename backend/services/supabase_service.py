@@ -3,7 +3,7 @@ Supabase Service — Database helpers for PSAdvisor
 Uses supabase-py 2.x with the service role key for server-side operations.
 """
 from supabase import create_client, Client
-from config import SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+from config import DEFAULT_MODEL, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
 # ── Client (service role — bypass RLS on backend) ─────────────────────────────
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
@@ -43,7 +43,7 @@ def create_conversation(user_id: str, data: dict) -> dict:
     result = supabase.table("conversations").insert({
         "user_id": user_id,
         "title": data.get("title", "New PS Session"),
-        "model": data.get("model", "gemini-2.5-flash"),
+        "model": data.get("model", DEFAULT_MODEL),
         "session_type": "ps_advisor",
         "ps_raw_input": data.get("ps_raw_input"),
         "ps_input_type": data.get("ps_input_type", "text"),
@@ -155,7 +155,7 @@ def get_profile(user_id: str) -> dict | None:
                 "display_name": "Dev Guest",
                 "avatar_url": "https://api.dicebear.com/7.x/identicon/svg?seed=developer",
                 "theme": "dark",
-                "default_model": "gemini-2.5-flash"
+                "default_model": DEFAULT_MODEL
             }).execute()
             return insert_result.data[0] if insert_result.data else None
     except Exception as e:

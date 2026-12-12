@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Settings2, Zap, ChevronDown, Paperclip, ArrowLeft } from 'lucide-react'
+import { Settings2, Zap, ChevronDown, ArrowLeft } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/AuthContext'
 import { Sidebar } from '../components/layout/Sidebar'
@@ -12,15 +12,13 @@ import { Spinner } from '../components/ui/Spinner'
 import { API_BASE } from '../lib/supabase'
 
 const MODELS = [
-  { id: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash Lite', desc: 'Active Free Tier' },
-  { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', desc: 'Daily limit of 20' },
-  { id: 'gemini-2.0-flash', label: 'Gemini 2.0 Flash', desc: 'Standard' },
-  { id: 'gemini-1.5-flash', label: 'Gemini 1.5 Flash', desc: 'Legacy' },
+  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite', desc: 'Available' },
 ]
+const DEFAULT_MODEL = MODELS[0].id
 
 function ModelSelector({ value, onChange }) {
   const [open, setOpen] = useState(false)
-  const current = MODELS.find(m => m.id === value) || MODELS[2]
+  const current = MODELS.find(m => m.id === value) || MODELS[0]
   const ref = useRef(null)
 
   useEffect(() => {
@@ -78,7 +76,7 @@ export default function Session() {
   const [loading, setLoading] = useState(true)
   const [isStreaming, setIsStreaming] = useState(false)
   const [streamingContent, setStreamingContent] = useState('')
-  const [model, setModel] = useState('gemini-2.5-flash-lite')
+  const [model, setModel] = useState(DEFAULT_MODEL)
   const [filters, setFilters] = useState({})
   const [filterPanelOpen, setFilterPanelOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
@@ -102,32 +100,12 @@ export default function Session() {
       if (conv.id) {
         setConversation(conv)
         setMessages(conv.messages || [])
-        setModel(conv.model || 'gemini-2.5-flash-lite')
+        setModel(MODELS.some(option => option.id === conv.model) ? conv.model : DEFAULT_MODEL)
         setFilters(conv.filters || {})
       }
       setConversations(list.conversations || [])
     }).catch(console.error).finally(() => setLoading(false))
   }, [id, token])
-
-  // Auto-start first ranking when navigating from NewSession
-  useEffect(() => {
-    const state = location.state
-    if (state?.autoStart && state?.psContext && !psContextSent.current) {
-      psContextSent.current = true
-      setPsContext(state.psContext)
-      if (state.model) setModel(state.model)
-      if (state.filters) setFilters(state.filters)
-      // Auto-send the initial ranking request
-      setTimeout(() => {
-        sendMessage(
-          'Please analyze and rank all the problem statements I submitted. Use Mode 1: Ranking.',
-          state.psContext,
-          state.filters,
-          state.model,
-        )
-      }, 500)
-    }
-  }, [location.state])
 
   const sendMessage = useCallback(async (text, psCtx = psContext, filt = filters, mdl = model) => {
     if (isStreaming) return
@@ -184,15 +162,36 @@ export default function Session() {
             if (parsed.error) {
               toast.error(`Analysis failed: ${parsed.error}`)
             }
-          } catch {}
+          } catch {
+            // Ignore malformed SSE chunks and continue reading.
+          }
         }
       }
-    } catch (err) {
+    } catch {
       toast.error('Analysis failed — try again or switch to a different model.')
       setIsStreaming(false)
       setStreamingContent('')
     }
   }, [id, token, psContext, filters, model, isStreaming])
+
+  // Auto-start first ranking when navigating from NewSession
+  useEffect(() => {
+    const state = location.state
+    if (state?.autoStart && state?.psContext && !psContextSent.current) {
+      psContextSent.current = true
+      setPsContext(state.psContext)
+      if (state.model) setModel(state.model)
+      if (state.filters) setFilters(state.filters)
+      setTimeout(() => {
+        sendMessage(
+          'Please analyze and rank all the problem statements I submitted. Use Mode 1: Ranking.',
+          state.psContext,
+          state.filters,
+          state.model,
+        )
+      }, 500)
+    }
+  }, [location.state, sendMessage])
 
   const handleDeepDive = (psTitle) => {
     sendMessage(`Deep dive on: ${psTitle}`)
@@ -258,7 +257,7 @@ export default function Session() {
       } else {
         throw new Error('Failed to delete')
       }
-    } catch (err) {
+    } catch {
       toast.error('Failed to delete session')
     }
   }

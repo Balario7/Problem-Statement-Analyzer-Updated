@@ -75,7 +75,7 @@ The implementation is split into **5 sequential phases**. Each phase produces te
 - [ ] Write a unit test: send a sample PS list, confirm output matches expected Mode 1 format
 
 #### P1.2 — Update Gemini Model Support
-- [ ] Update `llm_providers.py` or equivalent to support `gemini-1.5-flash`, `gemini-2.0-flash`, `gemini-2.5-flash`
+- [x] Update the Gemini provider to use the currently supported `gemini-3.5-flash-lite` model
 - [ ] Update `/api/models` endpoint to return the 3 models with display names + descriptions
 - [ ] Test model switching: confirm each model responds correctly
 

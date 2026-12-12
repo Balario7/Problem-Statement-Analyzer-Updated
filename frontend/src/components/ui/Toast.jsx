@@ -1,5 +1,4 @@
-import React from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { CheckCircle, AlertCircle, Info, X } from 'lucide-react'
 
 // Simple standalone toast system (in addition to react-hot-toast)

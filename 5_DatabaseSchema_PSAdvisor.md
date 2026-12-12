@@ -38,7 +38,7 @@ CREATE TABLE public.profiles (
   display_name  TEXT,
   avatar_url    TEXT,
   theme         TEXT DEFAULT 'dark' CHECK (theme IN ('dark', 'light', 'system')),
-  default_model TEXT DEFAULT 'gemini-2.5-flash',
+  default_model TEXT DEFAULT 'gemini-3.5-flash-lite',
   default_filters JSONB DEFAULT '{}'::jsonb,
   created_at    TIMESTAMPTZ DEFAULT NOW(),
   updated_at    TIMESTAMPTZ DEFAULT NOW()

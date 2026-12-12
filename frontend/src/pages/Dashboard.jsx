@@ -1,11 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Plus, MessageSquare, Sparkles, Clock, Target } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/AuthContext'
 import { Sidebar } from '../components/layout/Sidebar'
-import { Spinner } from '../components/ui/Spinner'
 import { API_BASE } from '../lib/supabase'
 import { formatDistanceToNow } from '../lib/timeUtils'
 
@@ -97,7 +96,7 @@ export default function Dashboard() {
       } else {
         throw new Error('Failed to delete')
       }
-    } catch (err) {
+    } catch {
       toast.error('Failed to delete session')
     }
   }
@@ -171,7 +170,7 @@ export default function Dashboard() {
             </motion.div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {conversations.map((conv, i) => (
+              {conversations.map((conv) => (
                 <SessionCard
                   key={conv.id}
                   conv={conv}

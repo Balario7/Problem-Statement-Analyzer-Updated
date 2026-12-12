@@ -125,10 +125,7 @@ After ranking/analysis, users can continue the chat to ask follow-ups:
 - Each session stores: PS input, filters used, ranking output, chat history
 
 #### F7 — Model Selector
-Users can choose which Gemini model powers their session:
-- gemini-1.5-flash (fast, free)
-- gemini-2.0-flash (balanced)
-- gemini-2.5-flash (most capable, latest)
+Gemini 3.5 Flash Lite powers sessions by default.
 
 #### F8 — Streaming Responses
 All AI responses stream in real time (token by token) for perceived speed and engagement.
@@ -175,7 +172,7 @@ All AI responses stream in real time (token by token) for perceived speed and en
 | Constraint | Detail |
 |------------|--------|
 | Budget | Free tier only — Gemini API (Google AI Studio free tier), Supabase free, Vercel free, Render free |
-| AI Provider | Google Gemini only (gemini-1.5-flash through gemini-2.5-flash) |
+| AI Provider | Google Gemini 3.5 Flash Lite |
 | File size limit | Max 10MB per uploaded file |
 | PS list size | Supports 1–30 problem statements per session |
 | Concurrent users | Designed for low-to-medium load (workshop demo scale) |

@@ -1,10 +1,9 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, ChevronDown } from 'lucide-react'
+import { X } from 'lucide-react'
 
 const SKILLS = ['Frontend', 'Backend', 'AI/ML', 'Hardware', 'Design', 'Blockchain', 'Mobile', 'DevOps']
 const DOMAINS = ['Web', 'Mobile', 'AI/ML', 'IoT', 'Blockchain', 'Social Impact', 'Healthcare', 'EdTech', 'FinTech', 'Any']
-const TIMELINES = ['24h', '36h', '48h', '72h', '1 week']
 const NOVELTY_OPTIONS = [
   { value: 'safe', label: '🛡️ Safe & Feasible' },
   { value: 'balanced', label: '⚖️ Balanced' },

@@ -113,7 +113,7 @@ Authorization: Bearer <supabase_jwt_token>
 {
   "conversation_id": "uuid",
   "message": "string",
-  "model": "gemini-2.5-flash",
+  "model": "gemini-3.5-flash-lite",
   "filters": {
     "team_size": 4,
     "skills": ["backend", "AI/ML"],
@@ -157,20 +157,9 @@ Authorization: Bearer <supabase_jwt_token>
 ### 4.1 Model Configuration
 ```python
 AVAILABLE_MODELS = {
-    "gemini-1.5-flash": {
-        "display_name": "Gemini 1.5 Flash",
-        "description": "Fast and efficient",
-        "context_window": 1048576
-    },
-    "gemini-2.0-flash": {
-        "display_name": "Gemini 2.0 Flash",
-        "description": "Balanced performance",
-        "context_window": 1048576
-    },
-    "gemini-2.5-flash": {
-        "display_name": "Gemini 2.5 Flash",
-        "description": "Most capable (recommended)",
-        "context_window": 1048576
+    "gemini-3.5-flash-lite": {
+        "display_name": "Gemini 3.5 Flash Lite",
+        "description": "Fast, cost-efficient model for PSAdvisor analysis"
     }
 }
 ```
@@ -382,7 +371,7 @@ VITE_API_BASE_URL=https://psadvisor-api.onrender.com
 | Supabase auth integration | ✅ Working | Fix OAuth redirect URL only |
 | File upload endpoint | ⚠️ Partial | Fix + add text extraction |
 | RAG / pgvector pipeline | ❌ Untested | Defer to V2 (not needed for PS ranking) |
-| Gemini provider | ✅ Working | Update to support 2.5-flash + model selector |
+| Gemini provider | ✅ Working | Use the verified Gemini 3.5 Flash Lite model |
 | React frontend components | ⚠️ Issues | Keep architecture, redesign UI |
 | Chat streaming (frontend) | ✅ Working | Keep |
 | System prompt | ❌ Generic | Replace entirely with PSAdvisor persona |

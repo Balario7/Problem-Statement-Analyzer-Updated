@@ -1,7 +1,5 @@
-import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { ArrowLeft, Moon, Sun, Monitor, LogOut, User, Sparkles } from 'lucide-react'
+import { ArrowLeft, Moon, Sun, Monitor, LogOut, Sparkles } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/AuthContext'
 import { API_BASE } from '../lib/supabase'
@@ -13,11 +11,9 @@ const THEMES = [
 ]
 
 const MODELS = [
-  { id: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash Lite (Recommended)' },
-  { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash' },
-  { id: 'gemini-2.0-flash', label: 'Gemini 2.0 Flash' },
-  { id: 'gemini-1.5-flash', label: 'Gemini 1.5 Flash' },
+  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite (Recommended)' },
 ]
+const DEFAULT_MODEL = MODELS[0].id
 
 function Section({ title, children }) {
   return (
@@ -33,14 +29,14 @@ function Section({ title, children }) {
 export default function Settings() {
   const { user, profile, token, signOut, fetchProfile } = useAuth()
   const navigate = useNavigate()
-  const [saving, setSaving] = useState(false)
 
   const currentTheme = profile?.theme || 'dark'
-  const currentModel = profile?.default_model || 'gemini-2.5-flash-lite'
+  const currentModel = MODELS.some(model => model.id === profile?.default_model)
+    ? profile.default_model
+    : DEFAULT_MODEL
 
   const updateProfile = async (updates) => {
     if (!token) return
-    setSaving(true)
     try {
       await fetch(`${API_BASE}/api/auth/session`, {
         headers: { Authorization: `Bearer ${token}` },
@@ -55,10 +51,8 @@ export default function Settings() {
         await fetchProfile(token)
         toast.success('Settings saved!')
       }
-    } catch (e) {
+    } catch {
       toast.error('Failed to save settings')
-    } finally {
-      setSaving(false)
     }
   }
 
